@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Influx Digital · Descubra sua Carreira</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0f0c1f, #03010a);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .chat-app {
+            width: 100%;
+            max-width: 500px;
+            height: 820px;
+            background: #0b0a12;
+            border-radius: 42px;
+            box-shadow: 0 30px 50px #00000080, 0 0 0 2px #4d27a0 inset, 0 0 20px #3b82f640;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        /* cabeçalho com cores da identidade */
+        .header-influx {
+            background: #0c0a1a;
+            padding: 24px 20px 16px;
+            border-bottom: 3px solid #7e4ad6;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(45deg, #2563eb, #9333ea);
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 8px 18px #4f46e5;
+        }
+
+        .brand-name {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #b3c7ff, #e3c5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #1f1b30;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #c084fc);
+            border-radius: 30px;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 12px #a855f7;
+        }
+
+        /* área de mensagens */
+        .conversation {
+            flex: 1;
+            padding: 24px 16px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background: #070514;
+            scroll-behavior: smooth;
+        }
+
+        .msg {
+            display: flex;
+            max-width: 88%;
+            animation: popIn 0.25s ease;
+        }
+
+        .msg.bot {
+            align-self: flex-start;
+        }
+
+        .msg.user {
+            align-self: flex-end;
+        }
+
+        .balloon {
+            padding: 16px 20px;
+            border-radius: 28px;
+            font-size: 1.02rem;
+            line-height: 1.45;
+            word-break: break-word;
+            box-shadow: 0 6px 14px #00000050;
+        }
+
+        .bot .balloon {
+            background: #1d1935;
+            color: #f2ecff;
+            border-bottom-left-radius: 6px;
+            border: 1px solid #52449e;
+        }
+
+        .user .balloon {
+            background: linear-gradient(145deg, #322b55, #1e194a);
+            color: white;
+            border-bottom-right-radius: 6px;
+            border: 1px solid #9d7bea;
+        }
+
+        .typing .balloon {
+            background: #1d1935;
+            padding: 18px 24px;
+        }
+
+        .dot-typing {
+            display: flex;
+            gap: 6px;
+        }
+        .dot-typing span {
+            width: 10px;
+            height: 10px;
+            background: #b7a2ff;
+            border-radius: 50%;
+            animation: wave 1.3s infinite;
+        }
+        .dot-typing span:nth-child(2) { animation-delay: 0.2s; }
+        .dot-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes wave { 0%,60%,100%{ transform: translateY(0); } 30%{ transform: translateY(-10px); } }
+        @keyframes popIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* painel de respostas (botões) */
+        .reply-box {
+            background: #0b091a;
+            border-top: 3px solid #5d3c9e;
+            padding: 20px 16px 26px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .reply-btn {
+            background: #211d3c;
+            border: 2px solid #5945a0;
+            color: #ded4ff;
+            padding: 15px 24px;
+            border-radius: 60px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1 1 auto;
+            min-width: 150px;
+            box-shadow: 0 4px 14px #2f1f70;
+        }
+
+        .reply-btn:hover {
+            background: #3a2f68;
+            border-color: #b48aff;
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 0 22px #b370ff;
+        }
+
+        .reply-btn:active { transform: scale(0.98); }
+        .reply-btn:disabled {
+            opacity: 0.35;
+            pointer-events: none;
+            filter: grayscale(0.8);
+        }
+
+        @media (max-width: 450px) {
+            .chat-app { height: 92vh; border-radius: 30px; }
+            .reply-btn { min-width: 100%; padding: 16px; }
+            .brand-name { font-size: 1.6rem; }
+        }
+
+        /* scroll suave */
+        .conversation::-webkit-scrollbar { width: 5px; }
+        .conversation::-webkit-scrollbar-track { background: #16112b; }
+        .conversation::-webkit-scrollbar-thumb { background: #735ec2; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="chat-app">
+        <div class="header-influx">
+            <div class="brand">
+                <span class="brand-icon">🎓</span>
+                <span class="brand-name">INFLUX DIGITAL</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="conversation" id="conversation"></div>
+        <div class="reply-box" id="replyBox"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- PERFIS BASEADOS EM ÁREAS ACADÊMICAS REAIS ----------
+            const profiles = {
+                health: { name: 'Saúde e Biociências', score: 0 },
+                engineering: { name: 'Engenharias e Exatas', score: 0 },
+                tech: { name: 'Tecnologia e Computação', score: 0 },
+                law_human: { name: 'Direito e Ciências Humanas', score: 0 },
+                business: { name: 'Negócios e Administração', score: 0 },
+                communication: { name: 'Comunicação e Mídia', score: 0 },
+                arts: { name: 'Artes e Criatividade', score: 0 },
+                education: { name: 'Educação e Pedagogia', score: 0 }
+            };
+
+            // ---------- BASE DE PERGUNTAS (12) LIGADAS A ÁREAS ACADÊMICAS ----------
+            const questions = [
+                {
+                    text: "🧪 Em qual dessas áreas você se imagina estudando por anos?",
+                    options: [
+                        { text: "Ciências da Saúde (Medicina, Enfermagem, Biologia)", scores: { health: 4, education: 1 } },
+                        { text: "Engenharias / Física / Matemática", scores: { engineering: 4, tech: 1 } },
+                        { text: "Direito / História / Sociologia", scores: { law_human: 4, communication: 1 } },
+                        { text: "Artes / Design / Arquitetura", scores: { arts: 4, communication: 1 } }
+                    ]
+                },
+                {
+                    text: "📐 Você se sente mais confortável resolvendo problemas de que tipo?",
+                    options: [
+                        { text: "Problemas concretos, construir coisas (engenharia)", scores: { engineering: 4, tech: 2 } },
+                        { text: "Problemas abstratos, códigos e lógica (TI)", scores: { tech: 4, engineering: 1 } },
+                        { text: "Problemas humanos, jurídicos, sociais", scores: { law_human: 3, communication: 2, education: 1 } },
+                        { text: "Problemas de saúde e bem-estar", scores: { health: 4, education: 1 } }
+                    ]
+                },
+                {
+                    text: "💬 Como você gosta de se expressar?",
+                    options: [
+                        { text: "Escrevendo, argumentando, debatendo (Direito/Jornalismo)", scores: { law_human: 3, communication: 4 } },
+                        { text: "Desenhando, criando, visualmente (Artes/Design)", scores: { arts: 4, communication: 2 } },
+                        { text: "Liderando, vendendo, empreendendo (Adm/Marketing)", scores: { business: 4, communication: 2 } },
+                        { text: "Explicando, ensinando, acolhendo (Pedagogia/Psicologia)", scores: { education: 4, health: 2 } }
+                    ]
+                },
+                {
+                    text: "🔬 Em um laboratório ou ambiente de pesquisa, qual área te atrai?",
+                    options: [
+                        { text: "Pesquisar novas drogas, corpo humano (Farmácia/Medicina)", scores: { health: 4 } },
+                        { text: "Testar materiais, estruturas (Eng. Materiais)", scores: { engineering: 4, tech: 1 } },
+                        { text: "Analisar dados, desenvolver algoritmos (Computação)", scores: { tech: 4, engineering: 1 } },
+                        { text: "Pesquisar comportamento humano (Psicologia/Sociologia)", scores: { law_human: 2, education: 3, health: 1 } }
+                    ]
+                },
+                {
+                    text: "🌍 Qual causa social ou global você se identifica mais?",
+                    options: [
+                        { text: "Saúde pública, acesso a remédios", scores: { health: 4, education: 1 } },
+                        { text: "Tecnologia para inclusão digital", scores: { tech: 3, communication: 1 } },
+                        { text: "Justiça social, direitos humanos", scores: { law_human: 4, education: 2 } },
+                        { text: "Inovação sustentável, energias limpas", scores: { engineering: 3, business: 2 } }
+                    ]
+                },
+                {
+                    text: "📚 Qual matéria escolar sempre te chamou atenção?",
+                    options: [
+                        { text: "Biologia / Química", scores: { health: 4 } },
+                        { text: "Física / Matemática", scores: { engineering: 3, tech: 2 } },
+                        { text: "História / Filosofia / Sociologia", scores: { law_human: 4, education: 2 } },
+                        { text: "Artes / Literatura", scores: { arts: 4, communication: 2 } }
+                    ]
+                },
+                {
+                    text: "🏢 Em qual ambiente de trabalho você se vê mais realizado?",
+                    options: [
+                        { text: "Hospital, clínica, laboratório", scores: { health: 5 } },
+                        { text: "Escritório de engenharia, canteiro de obras", scores: { engineering: 4 } },
+                        { text: "Tribunal, escritório de advocacia, ONG", scores: { law_human: 4, business: 1 } },
+                        { text: "Empresa de tecnologia, startup inovadora", scores: { tech: 4, business: 2 } }
+                    ]
+                },
+                {
+                    text: "🎨 Qual dessas atividades você faria mesmo sem ser pago?",
+                    options: [
+                        { text: "Cuidar de pessoas, animais, ou plantar", scores: { health: 3, education: 2 } },
+                        { text: "Criar sistemas, automatizar tarefas", scores: { tech: 4, engineering: 1 } },
+                        { text: "Escrever, filmar, entrevistar", scores: { communication: 4, arts: 2 } },
+                        { text: "Desenhar, pintar, projetar objetos", scores: { arts: 4, engineering: 1 } }
+                    ]
+                },
+                {
+                    text: "📈 Você se interessa por economia, finanças e gestão?",
+                    options: [
+                        { text: "Sim, admiro o mundo dos negócios", scores: { business: 5 } },
+                        { text: "Parcialmente, mas prefiro tecnologia", scores: { tech: 2, business: 2 } },
+                        { text: "Gosto da parte social, não do lucro", scores: { law_human: 3, education: 2 } },
+                        { text: "Tenho perfil mais criativo, não tão ligado a números", scores: { arts: 3, communication: 2 } }
+                    ]
+                },
+                {
+                    text: "🧑‍🏫 Como você prefere contribuir com a sociedade?",
+                    options: [
+                        { text: "Formando cidadãos, educando (Pedagogia)", scores: { education: 5 } },
+                        { text: "Inovando tecnologicamente (Ciência da Computação)", scores: { tech: 4, engineering: 1 } },
+                        { text: "Curando doenças, promovendo saúde (Medicina)", scores: { health: 5 } },
+                        { text: "Construindo infraestrutura (Engenharia Civil)", scores: { engineering: 5 } }
+                    ]
+                },
+                {
+                    text: "⚖️ Você se imagina atuando em casos jurídicos ou políticas públicas?",
+                    options: [
+                        { text: "Sim, tenho senso de justiça aguçado", scores: { law_human: 5 } },
+                        { text: "Mais na área de gestão pública (Administração)", scores: { business: 3, law_human: 2 } },
+                        { text: "Não, prefiro áreas mais práticas ou técnicas", scores: { engineering: 2, tech: 2 } },
+                        { text: "Prefiro área assistencial (assistente social)", scores: { health: 2, education: 3 } }
+                    ]
+                },
+                {
+                    text: "🎯 Qual dessas frases mais combina com você?",
+                    options: [
+                        { text: "Quero entender como o corpo funciona e salvar vidas.", scores: { health: 5 } },
+                        { text: "Quero construir pontes, máquinas ou cidades.", scores: { engineering: 5 } },
+                        { text: "Quero programar o futuro e criar soluções digitais.", scores: { tech: 5 } },
+                        { text: "Quero defender direitos e mudar leis.", scores: { law_human: 4, communication: 1 } }
+                    ]
+                }
+            ];
+
+            // ----- MAPEAMENTO DE PERFIS -> CURSOS E PROFISSÕES REAIS -----
+            const careerMapping = {
+                health: {
+                    professions: ["Médico", "Enfermeiro", "Fisioterapeuta", "Biomédico", "Nutricionista", "Farmacêutico", "Dentista"],
+                    courses: ["Medicina", "Enfermagem", "Biomedicina", "Farmácia", "Odontologia", "Educação Física"]
+                },
+                engineering: {
+                    professions: ["Engenheiro Civil", "Engenheiro Mecânico", "Engenheiro Elétrico", "Engenheiro de Produção", "Arquiteto", "Físico"],
+                    courses: ["Engenharia Civil", "Engenharia Mecânica", "Engenharia Elétrica", "Arquitetura", "Física", "Matemática"]
+                },
+                tech: {
+                    professions: ["Desenvolvedor de Software", "Cientista de Dados", "Analista de Sistemas", "Especialista em Cibersegurança", "Engenheiro de IA"],
+                    courses: ["Ciência da Computação", "Sistemas de Informação", "Análise e Desenvolvimento de Sistemas", "Engenharia da Computação", "Tecnologia da Informação"]
+                },
+                law_human: {
+                    professions: ["Advogado", "Promotor", "Delegado", "Historiador", "Sociólogo", "Filósofo", "Diplomata"],
+                    courses: ["Direito", "História", "Sociologia", "Relações Internacionais", "Filosofia", "Ciências Sociais"]
+                },
+                business: {
+                    professions: ["Administrador", "Economista", "Contador", "Gerente de Marketing", "Empreendedor", "Analista Financeiro"],
+                    courses: ["Administração", "Ciências Econômicas", "Ciências Contábeis", "Marketing", "Comércio Exterior"]
+                },
+                communication: {
+                    professions: ["Jornalista", "Publicitário", "Relações Públicas", "Produtor de Conteúdo", "Social Media", "Locutor"],
+                    courses: ["Jornalismo", "Publicidade e Propaganda", "Rádio e TV", "Cinema", "Marketing Digital"]
+                },
+                arts: {
+                    professions: ["Designer Gráfico", "Arquiteto", "Artista Plástico", "Fotógrafo", "Designer de Moda", "Músico"],
+                    courses: ["Design", "Arquitetura", "Artes Visuais", "Moda", "Música"]
+                },
+                education: {
+                    professions: ["Professor", "Pedagogo", "Orientador Educacional", "Psicopedagogo", "Coordenador Pedagógico"],
+                    courses: ["Pedagogia", "Licenciaturas (Letras, História, Geografia)", "Psicopedagogia"]
+                }
+            };
+
+            // ---------- ESTADO ----------
+            let currentIndex = 0;
+            let userScores = JSON.parse(JSON.stringify(profiles));
+            let isFinished = false;
+            let isBotTyping = false;
+            const totalQ = questions.length;
+
+            const conversationDiv = document.getElementById('conversation');
+            const replyBox = document.getElementById('replyBox');
+            const progressFill = document.getElementById('progressFill');
+
+            function updateProgress() {
+                let percent = isFinished ? 100 : (currentIndex / totalQ) * 100;
+                progressFill.style.width = `${percent}%`;
+            }
+
+            function addMessage(sender, text, isTyping = false) {
+                const msgDiv = document.createElement('div');
+                msgDiv.classList.add('msg', sender);
+                if (isTyping) msgDiv.classList.add('typing');
+
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+
+                if (isTyping) {
+                    const dots = document.createElement('div');
+                    dots.className = 'dot-typing';
+                    for (let i = 0; i < 3; i++) dots.appendChild(document.createElement('span'));
+                    balloon.appendChild(dots);
+                } else {
+                    balloon.textContent = text;
+                }
+
+                msgDiv.appendChild(balloon);
+                conversationDiv.appendChild(msgDiv);
+                conversationDiv.scrollTop = conversationDiv.scrollHeight;
+                return msgDiv;
+            }
+
+            function removeTyping() {
+                const typingMsg = document.querySelector('.msg.typing');
+                if (typingMsg) typingMsg.remove();
+            }
+
+            function renderAnswerButtons() {
+                replyBox.innerHTML = '';
+                if (isFinished || currentIndex >= totalQ) return;
+
+                const q = questions[currentIndex];
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.classList.add('reply-btn');
+                    btn.textContent = opt.text;
+                    btn.addEventListener('click', () => processAnswer(opt));
+                    replyBox.appendChild(btn);
+                });
+            }
+
+            function disableAllButtons(disabled = true) {
+                document.querySelectorAll('.reply-btn').forEach(btn => btn.disabled = disabled);
+            }
+
+            // Função principal que faz o bot "perguntar"
+            function botAskQuestion(index) {
+                if (index >= totalQ) return;
+                const q = questions[index];
+                isBotTyping = true;
+                disableAllButtons(true);
+                addMessage('bot', '', true);  // bolha digitando
+
+                setTimeout(() => {
+                    removeTyping();
+                    addMessage('bot', q.text);
+                    isBotTyping = false;
+                    renderAnswerButtons();
+                    disableAllButtons(false);
+                }, 800);
+            }
+
+            // Processar resposta do usuário
+            function processAnswer(option) {
+                if (isBotTyping || isFinished) return;
+
+                // mostra escolha do usuário
+                addMessage('user', option.text);
+
+                // soma pontuação
+                for (let prof in option.scores) {
+                    if (userScores.hasOwnProperty(prof)) {
+                        userScores[prof].score += option.scores[prof];
+                    }
+                }
+
+                currentIndex++;
+                updateProgress();
+                disableAllButtons(true);
+
+                if (currentIndex < totalQ) {
+                    setTimeout(() => {
+                        botAskQuestion(currentIndex);
+                    }, 450);
+                } else {
+                    isFinished = true;
+                    updateProgress();
+                    replyBox.innerHTML = ''; // limpa botões antigos
+                    setTimeout(() => {
+                        showFinalCareerSuggestion();
+                    }, 500);
+                }
+            }
+
+            // resultado refinado com cursos e profissões
+            function showFinalCareerSuggestion() {
+                // ordena perfis por pontuação
+                let sorted = Object.entries(userScores)
+                    .map(([key, val]) => ({ key, score: val.score }))
+                    .sort((a, b) => b.score - a.score);
+
+                let topScore = sorted[0].score;
+                if (topScore === 0) { // fallback raro
+                    sorted = [{ key: 'business' }]; 
+                    topScore = 1;
+                }
+
+                // pega todos os perfis com pontuação máxima (pode ter empate)
+                const bestProfiles = sorted.filter(p => p.score === topScore).map(p => p.key);
+
+                // nomes dos perfis em português
+                const profileNames = bestProfiles.map(k => profiles[k].name).join(' e ');
+
+                // coletar sugestões (profissões e cursos) sem repetir
+                let professions = [];
+                let courses = [];
+
+                bestProfiles.forEach(profKey => {
+                    const data = careerMapping[profKey];
+                    if (data) {
+                        professions.push(...data.professions);
+                        courses.push(...data.courses);
+                    }
+                });
+
+                // remove duplicatas e limita para não ficar gigante
+                professions = [...new Set(professions)].slice(0, 7);
+                courses = [...new Set(courses)].slice(0, 7);
+
+                // montagem do texto final claro e rico
+                let result = `🎓 Com base nas suas respostas, você possui um perfil predominante ${profileNames}**.\n\n`;
+                result += `📌 **Profissões que combinam com você:**\n${professions.join(' · ')}\n\n`;
+                result += `📚 **Cursos universitários recomendados:**\n${courses.join(' · ')}\n\n`;
+                result += `💡 A Influx Digital sugere que você pesquise mais sobre essas áreas e converse com profissionais da área para validar sua escolha.`;
+
+                // exibe com efeito de digitação
+                isBotTyping = true;
+                addMessage('bot', '', true);
+                setTimeout(() => {
+                    removeTyping();
+                    addMessage('bot', result);
+                    isBotTyping = false;
+                    // botão de reiniciar (opcional, amigável)
+                    const restartBtn = document.createElement('button');
+                    restartBtn.classList.add('reply-btn');
+                    restartBtn.textContent = '↻ Fazer novo teste';
+                    restartBtn.style.background = '#352e60';
+                    restartBtn.addEventListener('click', () => window.location.reload());
+                    replyBox.appendChild(restartBtn);
+                }, 1300);
+            }
+
+            // INICIAR A CONVERSA
+            function initChat() {
+                const welcomeMsg = "Olá! Sou a IA da Influx Digital. Vou te fazer algumas perguntas para entender seus interesses acadêmicos e profissionais. Meu objetivo é ajudar você a descobrir qual carreira ou faculdade combina mais com seu perfil. Vamos começar?";
+                isBotTyping = true;
+                addMessage('bot', '', true);
+                setTimeout(() => {
+                    removeTyping();
+                    addMessage('bot', welcomeMsg);
+                    isBotTyping = false;
+                    // pequena pausa antes da primeira pergunta
+                    setTimeout(() => {
+                        botAskQuestion(0);
+                    }, 600);
+                }, 900);
+            }
+
+            window.addEventListener('load', initChat);
+        })();
+    </script>
+</body>
+</html>

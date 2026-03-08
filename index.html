@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Influx Digital · Descubra sua carreira com IA</title>
+    <style>
+        /* ===== RESET E VARIÁVEIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-claro: #60a5fa;
+            --roxo: #a78bfa;
+            --roxo-escuro: #7c3aed;
+            --preto: #030712;
+            --cinza-escuro: #111827;
+            --branco: #f9fafb;
+            --gradiente-primario: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradiente-secundario: linear-gradient(145deg, #1e1b4b, #0f0e1a);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== COMPONENTES GLOBAIS ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradiente-primario);
+            color: var(--branco);
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 16px 42px;
+            border-radius: 60px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradiente-primario);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 18px var(--roxo);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--azul-claro), var(--roxo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .nav-menu a:hover {
+            color: var(--branco);
+            text-shadow: 0 0 8px var(--roxo);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, #1e1b4b 0%, transparent 50%);
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeUp 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title span {
+            background: linear-gradient(to right, var(--azul-claro), var(--roxo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            color: #9ca3af;
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            filter: drop-shadow(0 20px 30px #5b21b6);
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            width: 400px;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        /* ilustração tecnológica (pode ser um gráfico ou ícone, mas faremos uma tag vazia com CSS para representar) */
+        .tech-illustration {
+            width: 100%;
+            height: 340px;
+            background: var(--gradiente-secundario);
+            border-radius: 40px;
+            border: 1px solid #374151;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 40px -20px #000;
+        }
+
+        .tech-illustration::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 70% 30%, #4c1d95, transparent 70%);
+        }
+
+        .tech-illustration::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--azul-claro);
+            filter: blur(90px);
+            opacity: 0.2;
+            top: 20px;
+            right: 20px;
+        }
+
+        .orb {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, #3b82f6, #a855f7);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 8s linear infinite;
+            border: 2px solid white;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* ===== SEÇÃO COMO FUNCIONA (3 PASSOS) ===== */
+        .steps {
+            padding: 100px 0;
+            background: var(--cinza-escuro);
+            background: linear-gradient(145deg, #0a0a1a, #030712);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            background: linear-gradient(to right, #f0f0ff, #d8b4fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .step-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid #2d2a4a;
+            border-radius: 32px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 15px 30px -10px #000;
+        }
+
+        .step-card:hover {
+            border-color: var(--roxo);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -5px #5b21b6;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradiente-primario);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 24px;
+            color: white;
+        }
+
+        .step-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: var(--branco);
+        }
+
+        .step-card p {
+            color: #a0a0b0;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        /* ===== SOBRE A PLATAFORMA ===== */
+        .about {
+            padding: 100px 0;
+            background: var(--preto);
+            border-top: 2px solid #2e1065;
+            border-bottom: 2px solid #2e1065;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .about-content h2 span {
+            color: var(--azul-claro);
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        .about-highlight {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 6px solid var(--roxo);
+            padding: 20px 28px;
+            border-radius: 20px;
+            font-weight: 500;
+            color: #e0e7ff;
+        }
+
+        .about-image {
+            background: var(--gradiente-secundario);
+            border-radius: 40px;
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #374151;
+            box-shadow: 0 30px 35px -15px #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image .decoration {
+            width: 200px;
+            height: 200px;
+            background: var(--roxo);
+            filter: blur(70px);
+            opacity: 0.4;
+            border-radius: 50%;
+        }
+
+        /* ===== CTA FINAL ===== */
+        .cta-final {
+            padding: 80px 0;
+            background: linear-gradient(145deg, #0f0c2a, #1b1340);
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .cta-final p {
+            font-size: 1.3rem;
+            color: #aaa5c0;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-final .btn {
+            font-size: 1.5rem;
+            padding: 20px 60px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 40px 0;
+            background: #0b0a18;
+            border-top: 1px solid #28243f;
+            color: #9a94b2;
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 900px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-sub {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-menu {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .btn {
+                padding: 14px 32px;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">ID</div>
+                <span class="logo-text">INFLUX DIGITAL</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Como funciona</a></li>
+                <li><a href="#">Sobre</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Descubra qual <span>carreira</span><br>combina com você.
+                </h1>
+                <p class="hero-sub">
+                    A Influx Digital utiliza inteligência artificial para ajudar estudantes e universitários a descobrirem qual profissão ou faculdade seguir.
+                </p>
+                <a href="#" class="btn" id="startTestBtn">Fazer teste grátis</a>
+            </div>
+            <div class="hero-image">
+                <div class="tech-illustration">
+                    <div class="orb"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO EXPLICATIVA (3 PASSOS) -->
+    <section class="steps" id="como-funciona">
+        <div class="container">
+            <h2 class="section-title">Como a Influx Digital funciona</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Responda perguntas</h3>
+                    <p>O sistema fará perguntas sobre seus interesses, habilidades e preferências acadêmicas.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>IA analisa seu perfil</h3>
+                    <p>Suas respostas são processadas para identificar seu perfil profissional com precisão.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Descubra sua carreira</h3>
+                    <p>Você recebe sugestões de profissões e cursos universitários compatíveis com seu perfil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE A PLATAFORMA -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2><span>Influx Digital</span> é a sua ponte para o futuro profissional</h2>
+                    <p>
+                        Somos uma ferramenta de orientação profissional criada para ajudar pessoas que ainda não sabem qual carreira seguir. Nosso objetivo é trazer clareza e segurança na escolha da faculdade ou profissão.
+                    </p>
+                    <div class="about-highlight">
+                        🎯 Mais de 10 áreas do conhecimento mapeadas, incluindo saúde, tecnologia, humanas, engenharias, negócios e artes.
+                    </div>
+                    <p style="margin-top: 24px;">
+                        Seja você um estudante do ensino médio, um vestibulando ou até mesmo um universitário em dúvida, a Influx Digital oferece um direcionamento personalizado e gratuito.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <div class="decoration"></div>
+                    <!-- apenas um efeito visual -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <div class="container">
+            <h2>Pronto para descobrir seu caminho?</h2>
+            <p>Mais de 5 mil estudantes já encontraram uma direção com a Influx Digital.</p>
+            <a href="#" class="btn" id="finalCtaBtn">Fazer teste grátis →</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Influx Digital — Tecnologia a serviço da sua carreira.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função de redirecionamento para o chatbot (substitua "chatbot.html" pelo caminho real)
+        function redirectToChatbot() {
+            // Altere aqui para o caminho correto do seu arquivo do chatbot
+            window.location.href = "chatbot.html";
+        }
+
+        // Adiciona evento a todos os botões "Fazer teste grátis"
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('startTestBtn');
+            const finalBtn = document.getElementById('finalCtaBtn');
+
+            if (startBtn) {
+                startBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    redirectToChatbot();
+                });
+            }
+
+            if (finalBtn) {
+                finalBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    redirectToChatbot();
+                });
+            }
+
+            // (Opcional) rolagem suave para links do menu
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    if (href === '#') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (href === '#como-funciona') {
+                        document.querySelector('.steps').scrollIntoView({ behavior: 'smooth' });
+                    } else if (href === '#sobre') {
+                        document.querySelector('.about').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
